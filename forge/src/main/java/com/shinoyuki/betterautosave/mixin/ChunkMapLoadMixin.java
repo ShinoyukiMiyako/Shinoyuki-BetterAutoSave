@@ -98,7 +98,7 @@ public abstract class ChunkMapLoadMixin {
         if (metrics == null || server == null) {
             return prior.thenApplyAsync(readLambda, mainExec);
         }
-        LoadInFlightLimiter limiter = pipeline.loadInFlightLimiter();
+        LoadInFlightLimiter limiter = pipeline.loadLimiters().of(level.dimension());
 
         // 第一段编排仍在 mainThreadExecutor 起跳 (廉价: 只判 Optional + offer 队列, 不阻塞)。prior 是 :566 Status
         // 过滤 thenApply 产出的 future, 此刻可能尚未完成 (readChunk 后台 IO), 故经 thenComposeAsync 续接绝不在 handler

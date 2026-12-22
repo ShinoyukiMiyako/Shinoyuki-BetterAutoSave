@@ -159,7 +159,7 @@ This pays off most on "view distance 10-12 plus multiplayer" production servers.
 |---|---|---|---|
 | `load.enabled` | `false` | boolean | Master switch, independent of the save side's `general.enabled` |
 | `load.loadEventCompatMode` | `PARTIAL` | `PARTIAL` / `FULL` | Split level. There is no DISABLED |
-| `load.maxInFlight` | `128` | 2 - 1024 | Cap on parse tasks submitted to the background at once |
+| `load.maxInFlight` | `128` | 2 - 1024 | Per-dimension cap on parse tasks submitted to the background at once |
 | `load.loadMaxRetries` | `1` | 0 - 5 | Retries when background parsing throws |
 | `load.asyncPoiPrefetch` | `true` | boolean | Read POI regions off-thread on the load worker |
 

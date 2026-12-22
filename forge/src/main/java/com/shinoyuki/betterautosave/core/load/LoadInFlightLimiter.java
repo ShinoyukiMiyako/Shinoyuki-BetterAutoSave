@@ -13,7 +13,8 @@ import java.util.function.IntSupplier;
  * <p><b>为何用异步信号量限"在飞数", 而非"主线程限速 drain 队列"</b>: 后者会死锁 —— 主线程 {@code managedBlock}
  * 同步等某个区块就绪时, 若该区块的 replay 卡在限速队列里 (不在 tick、不被 drain) 就永久 hang。本限流器让 replay 仍走
  * 原 {@code mainThreadExecutor}: 主线程 managedBlock 时照常 drain replay -> replay 完成 -> {@link #release()} 放行
- * 排队的 {@link #acquire()} -> 被等区块得以推进, 无环等待, 死锁安全。
+ * 排队的 {@link #acquire()} -> 被等区块得以推进, 无环等待。前提是一份限流器只服务一个维度, 见
+ * {@link DimensionLoadLimiters}。
  *
  * <p><b>许可不泄漏纪律</b>: 每个 {@code acquire()} 必须严格对应一次 {@code release()}, 且在 success 与 fallback
  * 两条完成路径都 release (调用方用 {@code whenComplete} 覆盖两路)。漏一次 release 即永久占一个名额 -> 在飞数虚高 ->

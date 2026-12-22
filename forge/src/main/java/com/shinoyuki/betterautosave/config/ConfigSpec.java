@@ -508,7 +508,7 @@ public final class ConfigSpec {
                 .defineInRange("loadMaxRetries", 1, 0, 5);
 
         LOAD_MAX_IN_FLIGHT = BUILDER
-                .comment("v2.1: max chunk-load deserializations submitted to load workers concurrently. Caps how many",
+                .comment("v2.1: max chunk-load deserializations submitted to load workers concurrently, per dimension. Caps how many",
                          "off-thread loads finish around the same time, so their main-thread POI/light replay + chunk",
                          "install can't all land in one tick (the burst that shows as 'Can't keep up' under fast flight +",
                          "high view-distance once parallel decoding feeds completions faster than the main thread installs).",

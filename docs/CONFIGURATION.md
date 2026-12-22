@@ -159,7 +159,7 @@ config/Shinoyuki-Optimize/shinoyuki_betterautosave/common.toml
 |---|---|---|---|
 | `load.enabled` | `false` | 布尔 | 异步加载总开关，独立于存档侧的 `general.enabled` |
 | `load.loadEventCompatMode` | `PARTIAL` | `PARTIAL` / `FULL` | 切分档位。无 DISABLED 态 |
-| `load.maxInFlight` | `128` | 2 - 1024 | 同时提交给后台的解析任务上限 |
+| `load.maxInFlight` | `128` | 2 - 1024 | 每个维度同时提交给后台的解析任务上限 |
 | `load.loadMaxRetries` | `1` | 0 - 5 | 后台解析抛错时的重试次数 |
 | `load.asyncPoiPrefetch` | `true` | 布尔 | 在 load worker 上离主线程读取 POI region |
 
